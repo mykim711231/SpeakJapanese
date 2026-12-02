@@ -1,0 +1,12 @@
+{
+  "id": "SpeakJapanese",
+  "name": "SpeakJapanese",
+  "description": "일본어 회화 PWA",
+  "color": "#BC002D",
+  "publicUrl": "https://mykim711231.github.io/SpeakJapanese/",
+  "basePath": "/SpeakJapanese/",
+  "offlineFiles": [
+    "data/course.json"
+  ],
+  "githubOwner": "mykim711231"
+}
