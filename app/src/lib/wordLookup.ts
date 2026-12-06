@@ -43,6 +43,16 @@ export function createLexicon<T>(rows: Iterable<readonly [string, T]>): Lexicon<
     }
     branch.entry ??= entry;
     longest = Math.max(longest, words.length);
+    // 띄어쓰기 없는 언어: 루비 구간이 단어 경계에 걸리면 본문 토큰이 합쳐지므로(WordText.mergeOverRuby) 합친 한 덩어리 경로도 둔다.
+    if (LANG.wordBreak === 'segmenter' && words.length > 1) {
+      const joinedKey = words.map((word) => wordKey(word.text)).join('');
+      let merged = root.children.get(joinedKey);
+      if (!merged) {
+        merged = { children: new Map() };
+        root.children.set(joinedKey, merged);
+      }
+      merged.entry ??= entry;
+    }
   }
   return { root, longest };
 }
